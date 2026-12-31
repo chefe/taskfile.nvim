@@ -1,0 +1,23 @@
+name: Push
+run-name: Push to ${{ github.ref_name }}
+on: [push]
+
+jobs:
+  default:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    steps:
+      - name: Check out repository code
+        uses: builtin:checkout
+
+      - name: Update apt repos
+        run: apt-get update
+
+      - name: Install required dependencies
+        run: apt-get install --yes --no-install-recommends ca-certificates curl make unzip xz-utils
+
+      - name: Setup toolchain
+        run: ./scripts/setup_toolchain
+
+      - name: Run CI
+        run: ./build/ext/bin/task ci

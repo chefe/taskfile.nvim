@@ -59,6 +59,7 @@ installShfmt() {
   rm -rf "${install_path}/shfmt"
   mkdir -p "${install_path}/shfmt"
   curl -L "https://github.com/mvdan/sh/releases/download/v${version}/shfmt_v${version}_linux_amd64" --output "${install_path}/shfmt/shfmt"
+  chmod +x "${install_path}/shfmt/shfmt"
 
   linkShfmt "${install_path}"
 }
