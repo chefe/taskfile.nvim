@@ -8,10 +8,10 @@ installAll() {
   mkdir -p build/ext/bin
 
   checkInstall "ShellCheck" "0.11.0"
-  checkInstall "Shfmt" "3.12.0"
-  checkInstall "StyLua" "2.2.0"
-  checkInstall "Selene" "0.29.0"
-  checkInstall "GoTask" "3.45.4"
+  checkInstall "Shfmt" "3.15.0"
+  checkInstall "StyLua" "2.7.0"
+  checkInstall "Selene" "0.33.0"
+  checkInstall "GoTask" "3.55.0"
 }
 
 checkInstall() {
